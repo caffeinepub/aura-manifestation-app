@@ -1,0 +1,109 @@
+// Version: 1.0.0
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type GoalType__383608636 = {#daily; #longTerm; #shortTerm};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Type__1034704188 =
+  {date : Int; gratitudeItems : [Text]; id : Nat; reflection : Text};
+type Type__17253432 =
+  {category : Type__393689763; id : Nat; isFavorite : Bool; text : Text};
+type Type__192422056 =
+  {id : Nat; newIdentity : Text; oldFeeling : Text; timestamp : Int};
+type Type__393689763 = {#career; #health; #other; #relationships; #wealth};
+type Type__512408803 =
+  {creationDate : Int; displayName : Text; timezone : Text};
+type Type__693968840 =
+  {
+    aiSteps : Text;
+    createdAt : Int;
+    evidenceImageKey : Text;
+    evidenceText : Text;
+    id : Nat;
+    myPlan : Text;
+    title : Text
+  };
+type Type__703592899 =
+  {id : Nat; imageKey : Text; position : Nat; title : Text};
+type Type__739954201 =
+  {
+    badScene : Text;
+    date : Int;
+    goodScene : Text;
+    id : Nat;
+    revisedScript : Text
+  };
+type Type__781839069 =
+  {goalType : GoalType__383608636; id : Nat; position : Nat; text : Text};
+type Type__991262234 = {abundanceCount : Nat; date : Int; lackCount : Nat};
+type UserRole__1054455867 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable nextId :
+    {var root : Node__46230540<Text, Nat>; var size : Nat__490723111};
+  stable user369SessionCounts :
+    {var root : Node__46230540<Principal, Nat>; var size : Nat__490723111};
+  stable userAffirmations :
+    {
+      var root :
+        Node__46230540<Principal, Map__605269027<Nat, Type__17253432>>;
+      var size : Nat__490723111
+    };
+  stable userGoals :
+    {
+      var root : Node__46230540<Principal, [Type__781839069]>;
+      var size : Nat__490723111
+    };
+  stable userGratitudeLog :
+    {
+      var root :
+        Node__46230540<Principal, Map__605269027<Nat, Type__1034704188>>;
+      var size : Nat__490723111
+    };
+  stable userIAmResets :
+    {
+      var root : Node__46230540<Principal, [Type__192422056]>;
+      var size : Nat__490723111
+    };
+  stable userLifeGoals :
+    {
+      var root :
+        Node__46230540<Principal, Map__605269027<Nat, Type__693968840>>;
+      var size : Nat__490723111
+    };
+  stable userMentalDietTallies :
+    {
+      var root :
+        Node__46230540<Principal, Map__605269027<Int, Type__991262234>>;
+      var size : Nat__490723111
+    };
+  stable userProfiles :
+    {
+      var root : Node__46230540<Principal, Type__512408803>;
+      var size : Nat__490723111
+    };
+  stable userScriptDoctorEntries :
+    {
+      var root :
+        Node__46230540<Principal, Map__605269027<Nat, Type__739954201>>;
+      var size : Nat__490723111
+    };
+  stable userVisionBoard :
+    {
+      var root : Node__46230540<Principal, [Type__703592899]>;
+      var size : Nat__490723111
+    }
+};

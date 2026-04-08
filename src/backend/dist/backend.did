@@ -1,0 +1,180 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type Type__8 = 
+ variant {
+   career;
+   health;
+   other;
+   relationships;
+   wealth;
+ };
+type Type__7 = 
+ record {
+   category: Type__8;
+   id: nat;
+   isFavorite: bool;
+   "text": text;
+ };
+type Type__6 = 
+ record {
+   goalType: GoalType;
+   id: nat;
+   position: nat;
+   "text": text;
+ };
+type Type__5 = 
+ record {
+   date: int;
+   gratitudeItems: vec text;
+   id: nat;
+   reflection: text;
+ };
+type Type__4 = 
+ record {
+   aiSteps: text;
+   createdAt: int;
+   evidenceImageKey: text;
+   evidenceText: text;
+   id: nat;
+   myPlan: text;
+   title: text;
+ };
+type Type__3 = 
+ record {
+   id: nat;
+   newIdentity: text;
+   oldFeeling: text;
+   timestamp: int;
+ };
+type Type__2 = 
+ record {
+   badScene: text;
+   date: int;
+   goodScene: text;
+   id: nat;
+   revisedScript: text;
+ };
+type Type__1 = 
+ record {
+   abundanceCount: nat;
+   date: int;
+   lackCount: nat;
+ };
+type Type = 
+ record {
+   creationDate: int;
+   displayName: text;
+   timezone: text;
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type MilestoneBadge = 
+ variant {
+   affirmationPro;
+   affirmationStarter;
+   days100;
+   days30;
+   days365;
+   days7;
+   firstGoal;
+   goalAchiever;
+ };
+type GrowthStats = 
+ record {
+   totalAffirmations: nat;
+   totalGoals: nat;
+   totalSessions: nat;
+ };
+type GoalType = 
+ variant {
+   daily;
+   longTerm;
+   shortTerm;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  addAffirmation: ("text": text, category: Type__8) -> (nat);
+  addGoal: ("text": text, goalType: GoalType) -> (nat);
+  addGratitudeEntry: (items: vec text, reflection: text) -> (nat);
+  addIAmReset: (oldFeeling: text, newIdentity: text) -> (nat);
+  addLifeGoal: (title: text, myPlan: text) -> (nat);
+  addScriptDoctorEntry: (badScene: text, goodScene: text, revisedScript:
+   text) -> (nat);
+  addVisionBoardItem: (title: text, imageKey: text) -> (nat);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  deleteLifeGoal: (id: nat) -> ();
+  fetchAndSaveAiPlan: (goalId: nat, goalTitle: text) -> (text);
+  getAffirmations: () -> (vec Type__7) query;
+  getAiTipsForGoal: (goalText: text, goalType: GoalType) -> (text);
+  getCallerUserProfile: () -> (opt Type) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getGoals: () -> (vec Type__6) query;
+  getGoalsByType: (goalType: GoalType) -> (vec Type__6) query;
+  getGratitudeEntries: () -> (vec Type__5) query;
+  getGrowthStats: () -> (GrowthStats) query;
+  getLifeGoals: () -> (vec Type__4) query;
+  getMilestoneBadges: (streakCount: nat, totalAffirmations: nat,
+   goalsCompleted: nat) -> (vec MilestoneBadge) query;
+  getRecentIAmResets: (limit: nat) -> (vec Type__3) query;
+  getScriptDoctorEntries: () -> (vec Type__2) query;
+  getTodayMentalDietTally: (date: int) -> (opt Type__1) query;
+  getUserProfile: (user: principal) -> (opt Type) query;
+  increment369SessionCount: () -> ();
+  isCallerAdmin: () -> (bool) query;
+  reorderVisionBoardItem: (id: nat, newPosition: nat) -> ();
+  saveCallerUserProfile: (profile: Type) -> ();
+  toggleFavoriteAffirmation: (id: nat) -> ();
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  updateGoal: (id: nat, newText: text) -> ();
+  updateGoalType: (id: nat, goalType: GoalType) -> ();
+  updateLifeGoalEvidence: (id: nat, evidenceText: text, evidenceImageKey:
+   text) -> ();
+  updateLifeGoalPlan: (id: nat, myPlan: text) -> ();
+  updateMentalDietTally: (date: int, abundance: bool, increment: bool) -> ();
+}
